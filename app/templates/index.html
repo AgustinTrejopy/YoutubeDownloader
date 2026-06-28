@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Downloader</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">▼</span>
+      <span class="brand-name">YouTube Downloader</span>
+    </div>
+    <div id="backend-status" class="status status--ok">En linea</div>
+  </header>
+
+  <main class="main">
+    <!-- Columna izquierda: formulario -->
+    <section class="panel panel--form">
+      <label class="field-label" for="url">URL del video</label>
+      <input
+        id="url"
+        class="url-input"
+        type="text"
+        placeholder="Pega aqui una URL de YouTube"
+        autocomplete="off"
+      />
+      <button id="analyze-btn" class="btn btn--primary btn--block">Analizar</button>
+
+      <div id="options" class="options hidden">
+        <div class="field">
+          <span class="field-label">Tipo</span>
+          <div class="toggle" id="type-toggle">
+            <button class="toggle-btn is-active" data-type="video">Video (MP4)</button>
+            <button class="toggle-btn" data-type="audio">Audio (MP3)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="quality">Calidad</label>
+          <select id="quality" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="folder">Carpeta de destino</label>
+          <input
+            id="folder"
+            class="text-input"
+            type="text"
+            placeholder="Carpeta por defecto (downloads)"
+          />
+          <p class="hint">Deja vacio para usar la carpeta por defecto.</p>
+        </div>
+
+        <button id="download-btn" class="btn btn--primary btn--block">Descargar</button>
+      </div>
+    </section>
+
+    <!-- Columna derecha: informacion y estado -->
+    <section class="panel panel--info">
+      <div id="empty-state" class="empty-state">
+        <p>Pega una URL y presiona <strong>Analizar</strong> para empezar.</p>
+      </div>
+
+      <div id="video-card" class="card hidden">
+        <img id="thumb" class="thumb" alt="Miniatura" />
+        <div class="card-body">
+          <h2 id="video-title" class="video-title"></h2>
+          <p id="video-channel" class="video-meta"></p>
+          <p id="video-duration" class="video-meta"></p>
+        </div>
+      </div>
+
+      <div id="progress-area" class="progress-area hidden">
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="progress-meta">
+          <span id="progress-state">Iniciando...</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-meta progress-meta--sub">
+          <span id="progress-speed"></span>
+          <span id="progress-eta"></span>
+        </div>
+      </div>
+
+      <div id="success-card" class="card card--success hidden">
+        <span class="success-icon">✓</span>
+        <p class="success-title">Archivo descargado</p>
+        <p id="success-path" class="success-path"></p>
+        <button id="open-folder-btn" class="btn btn--secondary">Abrir carpeta</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
